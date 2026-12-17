@@ -1,0 +1,116 @@
+
+const artworks = [
+  {
+    title: "DOOM",
+    category: "KEY-ART",
+    type: "keyart",
+    image: "assets/doom.jpg",
+    description: "A dark, atmospheric fan poster built around Doctor Doom’s iconic metallic mask and glowing green eye. Designed with heavy shadow work, smoky green lighting, and condensed display typography to capture a tense, ominous tone.",
+    background: "#183526"
+  },
+  {
+    title: "DHURANDHAR",
+    category: "KEY-ART",
+    type: "keyart",
+    image: "assets/dhurandhar.jpg",
+    description: "A high-impact, action-driven concept poster bathed in monochromatic crimson lighting and explosive spark effects. Oversized, beveled display typography is layered behind the central character to create depth, intensity, and a raw, gritty tone.",
+    background: "#541c1b"
+  },
+  {
+    title: "CYCLOPS",
+    category: "KEY-ART",
+    type: "keyart",
+    image: "assets/cyclops.jpg",
+    description: "A moody teaser character poster pairing Cyclops’ glowing crimson optic visor against a cosmic, emerald-lit backdrop. Built with dramatic green rim lighting, subtle grain, and minimalist, wide-tracked typography to tie into an Avengers: Doomsday campaign series.",
+    background: "#153c30"
+  },
+  {
+    title: "DUNE",
+    category: "KEY-ART",
+    type: "keyart",
+    image: "assets/dune.jpg",
+    description: "A stark, monochrome alternative poster inspired by the scale and mythic tone of Dune. Built with expressive, painterly textures that frame the protagonist against the looming mouth of a sandworm, accented by a single pop of crimson typography.",
+    background: "#55402f"
+  },
+  {
+    title: "LORD KRISHNA",
+    category: "SKETCH",
+    type: "sketch",
+    image: "assets/krishna.jpg",
+    description: "An expressive ballpoint pen portrait of Lord Krishna built through layered scribble shading and dynamic line density. Selective bursts of color in the peacock feather, tilak, and drape contrast against the raw black inkwork to create warmth and focus.",
+    background: "#243b63"
+  },
+  {
+    title: "LORD GANESHA",
+    category: "PAINTING",
+    type: "sketch",
+    image: "assets/ganesha.jpg",
+    description: "A vibrant traditional painting of Lord Ganesha holding a crimson hibiscus flower against a rich, textured blue backdrop. Warm gold and earthy tones in the crown, ear, and shading contrast against the deep blues for a lively, expressive finish.",
+    background: "#183c59"
+  },
+  {
+    title: "WILL BYERS",
+    category: "SKETCH",
+    type: "sketch",
+    image: "assets/will.jpg",
+    description: "A high-contrast monochromatic portrait exploring dramatic lighting, intense expression, and foreground foreshortening. Deep charcoal blacks frame the face and outstretched hand, while the unshaded white eyes create an eerie focal point.",
+    background: "#292929"
+  },
+  {
+    title: "SPIDER-NOIR",
+    category: "SKETCH",
+    type: "sketch",
+    image: "assets/spider-noir.jpg",
+    description: "A moody, 1930s noir-inspired portrait of Spider-Man Noir rendered in rich charcoal and graphite. Crisp rim lighting defines the fedora and upturned collar against a smoky, blended backdrop, paired with hand-lettered character dialogue to frame the composition.",
+    background: "#252525"
+  }
+];
+
+const gallery = document.getElementById("gallery");
+
+function renderGallery(filter = "all") {
+  gallery.innerHTML = "";
+
+  artworks
+    .filter(art => filter === "all" || art.type === filter)
+    .forEach(art => {
+      const card = document.createElement("article");
+      card.className = "art-card";
+      card.innerHTML = `
+        <img src="${art.image}" alt="${art.title}">
+        <p>${art.title}</p>
+      `;
+      card.addEventListener("click", () => openArtwork(art));
+      gallery.appendChild(card);
+    });
+}
+
+function filterWork(type, button) {
+  document.querySelectorAll(".category").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  renderGallery(type);
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openArtwork(art) {
+  document.getElementById("detail-title").textContent = art.title;
+  document.getElementById("detail-category").textContent = art.category;
+  document.getElementById("detail-description").textContent = art.description;
+  document.getElementById("detail-image").src = art.image;
+  document.getElementById("detail").style.background = art.background;
+
+  showPage("detail");
+}
+
+renderGallery();

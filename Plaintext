@@ -1,0 +1,18 @@
+anish-portfolio/
+│
+├── index.html
+├── style.css
+├── script.js
+│
+└── assets/
+    ├── texture.jpg
+    ├── character.png
+    ├── contact-character.png
+    ├── doom.jpg
+    ├── dhurandhar.jpg
+    ├── cyclops.jpg
+    ├── dune.jpg
+    ├── krishna.jpg
+    ├── ganesha.jpg
+    ├── will.jpg
+    └── spider-noir.jpg

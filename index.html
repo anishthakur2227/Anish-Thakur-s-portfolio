@@ -1,0 +1,932 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio | Anish</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --white: #fff;
+    --red: #e51b23;
+    --black: #050505;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    overflow: hidden;
+}
+
+/* FULL PAGE BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.82)),
+        url("MuchaTseBle.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#ffffff30 .7px, transparent .8px);
+    background-size: 4px 4px;
+    opacity: .2;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 65px;
+
+    width: auto;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.logo {
+    font-family: 'Anton';
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 60px;
+}
+
+.nav-links button {
+    color: white;
+    background: none;
+    border: none;
+    font-family: 'Oswald';
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+    color: var(--red);
+}
+
+/* PAGE TRANSITIONS */
+
+.page {
+    position: fixed;
+    inset: 0;
+    padding: 110px 7% 40px;
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+
+    transition:
+        opacity .45s ease,
+        transform .45s ease,
+        visibility .45s;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* HOME */
+
+#home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 90px;
+}
+
+.hero-title {
+    font-family: 'Anton';
+    font-size: clamp(65px, 11vw, 155px);
+    line-height: 1;
+    text-align: center;
+    z-index: 2;
+    letter-spacing: 2px;
+    animation: appear .8s ease both;
+}
+
+.hero-image {
+    height: 80%;
+    width: 60%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: grayscale(1) contrast(1.2);
+    margin-top: 0;
+    cursor: pointer;
+    transition: .6s;
+    transform-style: slide;
+}
+.hero-character{
+ position: absolute;
+    width: 38%;
+    max-width: 600%;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    z-index: 2;
+    object-fit: contain;
+}
+
+.hero-image:hover {
+    transform: scale(1.04);
+}
+
+.click-me {
+    position: absolute;
+    top: 57%;
+    left: 23%;
+    font-size: 40px;
+    font-weight: bold;
+    transform: rotate(-12deg);
+    cursor: pointer;
+}
+
+.click-me span {
+    display: block;
+    font-size: 35px;
+    text-align: right;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+
+.heading {
+    font-family: 'Anton';
+    font-size: clamp(50px, 7vw, 90px);
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+.red {
+    color: var(--red);
+}
+
+/* ABOUT */
+
+#about {
+    display: flex;
+    align-items: center;
+    gap: 7%;
+}
+
+.about-image {
+    width: 42%;
+    height: 65vh;
+    object-fit: contain;
+    filter: grayscale(1);
+}
+
+.about-content {
+    width: 50%;
+}
+
+.about-content h2 {
+    font-family: 'Anton';
+    font-size: clamp(35px, 5vw, 65px);
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    font-family: 'Montserrat';
+    font-size: 14px;
+    line-height: 2;
+    color: #ccc;
+    margin-bottom: 15px;
+    max-width: 550px;
+}
+
+/* WORK */
+
+#work {
+    padding-top: 110px;
+}
+
+.work-heading {
+    font-family: 'Anton';
+    font-size: clamp(50px, 7vw, 85px);
+    margin-bottom: 25px;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.category h2 {
+    font-family: 'Anton';
+    font-size: 26px;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 18px;
+}
+
+.artworks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.artwork {
+    height: 190px;
+    position: relative;
+    overflow: hidden;
+    background: #171717;
+    border: 1px solid #444;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.artwork img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.artwork:hover {
+    transform: translateY(-5px);
+    border-color: white;
+    box-shadow: 0 5px 25px #ffffff22;
+}
+
+.artwork:hover img {
+    transform: scale(1.09);
+}
+
+.artwork-info {
+    position: absolute;
+    inset: 0;
+    padding: 12px;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(transparent, #000d);
+    opacity: 0;
+    transition: .3s;
+}
+
+.artwork:hover .artwork-info {
+    opacity: 1;
+}
+
+.artwork-info h3 {
+    font-family: 'Anton';
+    font-size: 19px;
+}
+
+/* MOVIE */
+
+.movie-box {
+    height: 190px;
+    background: #e51b23;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.movie-box:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 30px #e51b2355;
+}
+
+.play {
+    width: 0;
+    height: 0;
+    border-top: 35px solid transparent;
+    border-bottom: 35px solid transparent;
+    border-left: 55px solid white;
+}
+
+/* PROJECT DETAIL */
+
+#detail {
+    display: flex;
+    align-items: center;
+    gap: 7%;
+}
+
+.detail-image {
+    width: 30%;
+    height: 67vh;
+    object-fit: contain;
+    background: #111;
+}
+
+.detail-content {
+    width: 45%;
+}
+
+.detail-content h1 {
+    font-family: 'Anton';
+    font-size: clamp(25px, 7vw, 50px);
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.detail-content p {
+    font-family: 'Montserrat';
+    color: #ccc;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* BUTTONS */
+
+.back {
+    background: transparent;
+    color: rgb(255, 0, 0);
+    border: 1px solid white;
+    padding: 12px 25px;
+    margin-top: 25px;
+    font-family: 'Oswald';
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back:hover {
+    color: black;
+    background: white;
+}
+
+/* CONTACT */
+
+#contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-title {
+    font-family: 'Anton';
+    font-size: clamp(80px, 15vw, 180px);
+    line-height: .95;
+}
+
+.contact-number {
+    font-size: clamp(30px, 5vw, 65px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin: 25px 0;
+}
+
+.contact-subtitle {
+    font-size: 23px;
+    letter-spacing: 5px;
+}
+
+.socials {
+    display: flex;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.socials a {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #555;
+    padding: 12px 25px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: white;
+    color: black;
+}
+
+/* VIDEO POPUP */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000e;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-inner {
+    background: #111;
+    border: 1px solid #555;
+    padding: 55px;
+    width: min(600px, 90%);
+    text-align: center;
+    position: relative;
+}
+
+.modal-inner h2 {
+    font-family: 'Anton';
+    font-size: 45px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: rgb(255, 0, 0);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .nav-links button {
+        font-size: 14px;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .category:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .category:last-child .movie-box {
+        width: 60%;
+        margin: auto;
+    }
+
+    #about, #detail {
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .about-image {
+        height: 35vh;
+        width: 70%;
+    }
+
+    .about-content, .detail-content {
+        width: 100%;
+    }
+
+    .detail-image {
+        width: 100%;
+        height: 35vh;
+    }
+}
+
+@media(max-width: 500px) {
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links button {
+        font-size: 12px;
+    }
+
+    .page {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category:last-child {
+        grid-column: auto;
+    }
+
+    .artwork {
+        height: 150px;
+    }
+
+    .contact-subtitle {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<nav>
+
+
+    <div class="nav-links">
+        <button onclick="navigate('about')">ABOUT</button>
+        <button onclick="navigate('work')">WORK</button>
+        <button onclick="navigate('contact')">CONTACT</button>
+    </div>
+</nav>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+    <h1 class="hero-title">HI, I'M ANISH</h1>
+
+    <img src="Gemini_Generated_Image.png"
+         class="hero-image"
+         alt="Portrait"
+         onclick="navigate('about')">
+
+    <div class="click-me" onclick="navigate('about')">
+        CLICK ME!
+        <span>→</span>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+    <img src="WhatsApp Image 2026-12-17 at 00.47.15.jpeg" class="about-image" alt="Portrait">
+
+    <div class="about-content">
+
+        <h1 class="heading">ABOUT <span class="red">ME.</span></h1>
+
+
+        <p>
+            Hey, I’m Anish Thakur. Currently in my second year of B.Des in Communication Design, 
+            I spend most of my time translating stories into visuals—especially through movie posters,
+             sketching, and painting. I like work that feels tactile, expressive, and cinematic.
+        </p>
+
+        <H3>SOFTWARES</H3>
+
+        <P>PHOTOSHOP, ILLUSTRATOR, FIGMA, INDESIGN</P>
+
+
+        <button class="back" onclick="navigate('home')">
+            GO HOME→
+        </button>
+
+    </div>
+
+</section>
+
+<!-- WORK -->
+
+<section class="page" id="work">
+
+    <h1 class="work-heading">MY <span class="red">WORK.</span></h1>
+
+    <div class="work-grid">
+
+        <!-- FOUR KEY ARTS -->
+
+        <div class="category">
+
+            <h2>KEY-ARTS</h2>
+
+            <div class="artworks">
+
+                <div class="artwork" onclick="openProject('avengers')">
+                    <img src="CYCLOPS (1).png" alt="Avengers">
+                    <div class="artwork-info"><h3>DOOMSDAY KEY-ART</h3></div>
+                </div>
+
+                <div class="artwork" onclick="openProject('spider')">
+                    <img src="CYCLOPS.png" alt="Spider Noir">
+                    <div class="artwork-info"><h3>CYCLOPS KEY-ART</h3></div>
+                </div>
+
+                <div class="artwork" onclick="openProject('redfall')">
+                    <img src="DHURANDHAR.png" alt="Redfall">
+                    <div class="artwork-info"><h3>DHURANDHAR KEY-ART</h3></div>
+                </div>
+
+                <div class="artwork" onclick="openProject('highway')">
+                    <img src="DUNE.png" alt="Two Way Highway">
+                    <div class="artwork-info"><h3>DUNE KEY-ART</h3></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOUR SKETCHES AND PAINTINGS -->
+
+        <div class="category">
+
+            <h2>SKETCHES & PAINTINGS</h2>
+
+            <div class="artworks">
+
+                <div class="artwork" onclick="openProject('krishna')">
+                    <img src="KRISHNA.png" alt="Krishna">
+                    <div class="artwork-info"><h3>LORD KRISHNA</h3></div>
+                </div>
+
+                <div class="artwork" onclick="openProject('ganesha')">
+                    <img src="GANESHA.png" alt="Ganesha">
+                    <div class="artwork-info"><h3>GANESHA</h3></div>
+                </div>
+
+                <div class="artwork" onclick="openProject('will')">
+                    <img src="WILL.png" alt="Will Byers">
+                    <div class="artwork-info"><h3>STRANGER THINGS</h3></div>
+                </div>
+
+                <div class="artwork" onclick="openProject('portrait')">
+                    <img src="NOIR (1).png" alt="Portrait">
+                    <div class="artwork-info"><h3>SPIDER-NOIR</h3></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MOVIE -->
+
+        <div class="category">
+
+            <h2>MOVIE</h2>
+
+            <div class="movie-box" onclick="openMovie()">
+                <div class="play"></div>
+            </div>
+
+            <p style="text-align:center;color:#aaa;margin-top:15px">
+                CLICK TO WATCH
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECT DETAILS -->
+
+<section class="page" id="detail">
+
+    <img src="" id="projectImage" class="detail-image" alt="Project">
+
+    <div class="detail-content">
+
+        <h1 id="projectTitle">PROJECT</h1>
+
+        <p id="projectDescription"></p>
+
+        <button class="back" onclick="navigate('work')">
+            ← BACK TO WORK
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="page" id="contact">
+
+    <h1 class="contact-title">CALL ME!</h1>
+
+    <div class="contact-subtitle">LET'S CREATE SOMETHING.</div>
+
+    <div class="contact-number">9137558017</div>
+
+    <p>HAVE AN IDEA? LET'S BRING IT TO LIFE.</p>
+
+    <div class="socials">
+        <a href="anish.thakur.bdes2025@atlasskilltechuniversity">EMAIL ME</a>
+        <a href="https://www.instagram.com/cromaxstudios_/" target="_blank">INSTAGRAM</a>
+    </div>
+
+</section>
+
+<!-- MOVIE POPUP -->
+
+<div class="modal" id="movieModal">
+
+    <div class="modal-inner">
+
+        <button class="close" onclick="closeMovie()">×</button>
+
+        <h2>MY MOVIE.</h2>
+
+        <p style="color:#aaa;margin-top:15px">
+            THE TWO-WAY HIGHWAY.
+        </p>
+
+        <a href="https://youtu.be/ajVTI8ejoyM?si=rE0_87fK5j_8Tr2z" target="_blank"
+           style="display:inline-block;background:red;color:white;padding:15px 30px;text-decoration:none;margin-top:25px">
+           ▶ WATCH VIDEO
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+function navigate(page) {
+
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('.nav-links button').forEach(b => {
+        b.classList.remove('active');
+    });
+
+    const index = {
+        about: 0,
+        work: 1,
+        contact: 2
+    };
+
+    const buttons = document.querySelectorAll('.nav-links button');
+
+    if(index[page] !== undefined) {
+        buttons[index[page]].classList.add('active');
+    }
+}
+
+/* PROJECT INFORMATION */
+
+const projects = {
+
+    avengers: {
+        title: "AVENGER'S DOOMSDAY[DR.DOOM]",
+        image: "783948224_17934313953360898_4701126283423778134_n.webp",
+        description: "A dark, atmospheric fan poster built around Doctor Doom’s iconic metallic mask and glowing green eye. Designed with heavy shadow work, smoky green lighting, and condensed display typography to capture a tense, ominous tone."
+
+    },
+
+    spider: {
+        title: "AVENGER'S DOOMSDAY [CYCLOPS]",
+        image: "608018889_17897609124360898_194565651623256571_n.jpg",
+        description: "A moody teaser character poster pairing Cyclops’ glowing crimson optic visor against a cosmic, emerald-lit backdrop. Built with dramatic green rim lighting, subtle grain, and minimalist, wide-tracked typography to tie into an Avengers: Doomsday campaign series"
+    },
+
+    redfall: {
+        title: "DHURANDHAR THE REVENGE",
+        image: "dhurandhar the revenge poster 5 CO.jpg",
+        description: "A high-impact, action-driven concept poster bathed in monochromatic crimson lighting and explosive spark effects. Oversized, beveled display typography is layered behind the central character to create depth, intensity, and a raw, gritty tone"
+    },
+
+    highway: {
+        title: "DUNE PART ONE",
+        image: "dune part one alternate 2.jpg",
+        description: "A stark, monochrome alternative poster inspired by the scale and mythic tone of Dune. Built with expressive, painterly textures that frame the protagonist against the looming mouth of a sandworm, accented by a single pop of crimson typography."
+    },
+
+    krishna: {
+        title: "LORD KRISHNA",
+        image: "WhatsApp Image 2026-11-20 at 00.22.42.jpeg",
+        description: "An expressive ballpoint pen portrait of Lord Krishna built through layered scribble shading and dynamic line density. Selective bursts of color in the peacock feather, tilak, and drape contrast against the raw black inkwork to create warmth and focus."
+    },
+
+    ganesha: {
+        title: "GANESHA",
+        image: "WhatsApp Image 2026-11-20 at 00.21.30.jpeg",
+        description: "A vibrant traditional painting of Lord Ganesha holding a crimson hibiscus flower against a rich, textured blue backdrop. Warm gold and earthy tones in the crown, ear, and shading contrast against the deep blues for a lively, expressive finish."
+    },
+
+    will: {
+        title: "WILL BYERS",
+        image: "588396390_17894385027360898_2002925430489898636_n.jpg",
+        description: "A high-contrast monochromatic portrait exploring dramatic lighting, intense expression, and foreground foreshortening. Deep charcoal blacks frame the face and outstretched hand, while the unshaded white eyes create an eerie focal point."
+    },
+
+    portrait: {
+        title: "SPIDER-NOIR",
+        image: "498887971_17870534406360898_3463590829575638260_n.jpg",
+        description: "A moody, 1930s noir-inspired portrait of Spider-Man Noir rendered in rich charcoal and graphite. Crisp rim lighting defines the fedora and upturned collar against a smoky, blended backdrop, paired with hand-lettered character dialogue to frame the composition."
+    }
+
+};
+
+/* OPEN PROJECT */
+
+function openProject(name) {
+
+    const project = projects[name];
+
+    if(!project) return;
+
+    document.getElementById('projectTitle').textContent = project.title;
+
+    document.getElementById('projectImage').src = project.image;
+
+    document.getElementById('projectDescription').textContent =
+        project.description;
+
+    navigate('detail');
+}
+
+/* MOVIE POPUP */
+
+function openMovie() {
+    document.getElementById('movieModal').classList.add('open');
+}
+
+function closeMovie() {
+    document.getElementById('movieModal').classList.remove('open');
+}
+
+document.getElementById('movieModal').addEventListener('click', function(e) {
+    if(e.target === this) closeMovie();
+});
+
+document.addEventListener('keydown', function(e) {
+    if(e.key === 'Escape') closeMovie();
+});
+
+</script>
+
+</body>
+</html>
+
